@@ -33,7 +33,7 @@ If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [se
 A run has five steps, in order:
 
 1. Read the ticket and its spec, if it has one, and work out the seams.
-2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time. If you ask for test-last, it drives [tld](https://aihero.dev/skills-tld) instead: code a slice, then test it straight after.
+2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time. If you ask for test-last, or your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd`, it drives [tld](https://aihero.dev/skills-tld) instead: code a slice, then test it straight after. It loads `tld` before writing any code, because `tld` agrees the seams first.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
 5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.

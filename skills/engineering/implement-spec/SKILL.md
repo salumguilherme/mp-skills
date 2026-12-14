@@ -20,7 +20,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph.
+1. Read the spec and tickets to understand the task graph. Settle the build skill for the whole run: `tdd`, or `tld` when the user or the spec asks for test-last, or the project's agent instructions (`CLAUDE.md`, `AGENTS.md`) say to avoid `tdd`. If it is `tld` and neither the spec nor the tickets name the seams to test at, agree them with the user now: `tld` settles seams before any code is written, and an implementer subagent has no user to ask.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
@@ -28,14 +28,14 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - calls the Skill tool with `tdd` to build the ticket, or with `tld` when the user or the spec asks for test-last;
+   - calls the Skill tool with the build skill from step 1 (`tdd` or `tld`) to build the ticket. Name the skill in its prompt, since it can't see what the user asked for. For `tld`, also tell it that the seams agreed in the spec, the tickets or step 1 are its confirmed seams;
    - merges the integration branch tip into its own branch before reporting done
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, which always calls the Skill tool with the build skill from step 1. Name the skill in its prompt, as in step 4.
 
 8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 

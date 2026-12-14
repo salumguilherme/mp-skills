@@ -1,6 +1,6 @@
 ---
 name: tld
-description: Test-last development. Use when the user wants to build features or fix bugs code-first and cover each slice with a test straight after, mentions "test-last", "TLD" or "tests after", or wants tests for code that was just written.
+description: Test-last development. Use when the user wants to build features or fix bugs code-first and cover each slice with a test straight after, mentions "test-last", "TLD" or "tests after", wants tests for code that was just written, or the project's agent instructions (CLAUDE.md, AGENTS.md) say to avoid TDD.
 ---
 
 # Test-Last Development

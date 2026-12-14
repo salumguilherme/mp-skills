@@ -6,7 +6,7 @@ Test-last tends to produce tests that only mirror the code, and two rules stop t
 
 ## When to reach for it
 
-Type `/tld`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task fits: you want to build or fix something code-first, you say "test-last", "TLD" or "tests after", or you want tests for code that was just written.
+Type `/tld`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task fits: you want to build or fix something code-first, you say "test-last", "TLD" or "tests after", you want tests for code that was just written, or your project's `CLAUDE.md` or `AGENTS.md` says to avoid `tdd`.
 
 | Your situation | Where to go |
 | --- | --- |
@@ -33,7 +33,7 @@ Type `/tld`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) r
 
 **When should I pick `tld` over `tdd`?**
 
-Pick `tld` when you would rather write the code first: the shape of the solution is clearer to you as code than as a test, or you are covering code that already exists. Pick [tdd](https://aihero.dev/skills-tdd) when you want the failing test to drive the design. `tdd` is the default in [implement](https://aihero.dev/skills-implement) and [implement-spec](https://aihero.dev/skills-implement-spec); they switch to `tld` only when you or the spec say test-last.
+Pick `tld` when you would rather write the code first: the shape of the solution is clearer to you as code than as a test, or you are covering code that already exists. Pick [tdd](https://aihero.dev/skills-tdd) when you want the failing test to drive the design. `tdd` is the default in [implement](https://aihero.dev/skills-implement) and [implement-spec](https://aihero.dev/skills-implement-spec); they switch to `tld` only when you or the spec say test-last, or your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd`.
 
 **Why does it make me break the code on purpose?**
 
